@@ -182,12 +182,12 @@
         return;
       }
       var q = list[idx];
-      prog.textContent = (idx + 1) + " / " + list.length;
+      prog.textContent = "第 " + (idx + 1) + " / " + list.length + " 題";
       body.innerHTML = "";
       body.appendChild(window.renderQuestion(q, function (ok) {
         if (ok) right++; else wrong++;
       }, {
-        index: (idx + 1) + "/" + list.length,
+        index: null,
         autoNext: false,
         onNext: function () { idx++; step(); }
       }));
