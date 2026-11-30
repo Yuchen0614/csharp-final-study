@@ -149,7 +149,8 @@ h2.sec{font-size:13px;letter-spacing:.16em;color:var(--ink3);font-weight:700;
   background:color-mix(in srgb,var(--brand2) 4%,transparent)}
 pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.4px;
   line-height:1.72;letter-spacing:0;color:var(--ink)}
-pre code{background:none;padding:0;white-space:pre;font-size:inherit}
+pre code{background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit}
+pre{overflow-x:hidden}
 .kw{color:var(--kw);font-weight:600}
 .ty{color:var(--ty)}
 .st{color:var(--st)}
