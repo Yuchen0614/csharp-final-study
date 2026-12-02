@@ -2,8 +2,24 @@
 """把 Python 內容輸出成前端用的 js/data.js（window.STUDY = {...}）"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content_sections import SECTIONS
-from content_quiz import Q
+from content_sections import SECTIONS as _OLD
+from content_basic import BASIC_SECTIONS
+from content_quiz import Q as _QOLD
+from content_quiz_basic import QB
+from content_cards_basic import CB
+
+# ---- 章節合併與重新編號（基礎 → 題型 → 期末主題 → 速查）----
+_B = {s["id"]: s for s in BASIC_SECTIONS}
+PLAN = _B["plan"]
+SHEET = _B["sheet"]
+BASIC = [s for s in BASIC_SECTIONS if s["id"].startswith("basic-")]
+EXAM = [s for s in BASIC_SECTIONS if s["id"].startswith("exam-")]
+OLD = [s for s in _OLD if s["id"] != "plan"]
+SECTIONS = [PLAN] + BASIC + EXAM + OLD + [SHEET]
+for _i, _s in enumerate(SECTIONS):
+    _s["num"] = str(_i)
+
+Q = QB + _QOLD
 
 CARDS = [
  ("陣列索引從多少開始？", "0。5 個元素的合法索引是 0~4，最後一個是 Length-1。", "array-basic"),
@@ -43,15 +59,17 @@ CARDS = [
  ("段考看到 <= 就要想到什麼？", "是否會多跑一圈造成越界（i &lt;= A.Length 是典型陷阱）。", "traps"),
 ]
 
+CARDS = CB + CARDS
+
 for i, q in enumerate(Q):
     q["id"] = "q%02d" % (i + 1)
 
 data = {
     "meta": {
-        "title": "C# 程式語言 · 期末衝刺",
-        "subtitle": "1151 程式語言（光電二合）｜期末範圍：陣列 · 矩陣 · 亂數 · 排序 · 函式 · 類別",
-        "updated": "2026-11-30",
-        "notice": "期末考延續期中的出題方式：上機選擇題、開書考只收紙本。本網站內容依課程講義（陣列、物件函數）與作業 6、7 整理。",
+        "title": "C# 程式語言 · 期末衝刺（含基礎篇）",
+        "subtitle": "1151 程式語言（光電二合）｜基礎語法 → 題型破解 → 陣列 · 矩陣 · 亂數 · 排序 · 函式 · 類別",
+        "updated": "2026-12-02",
+        "notice": "考試延續期中：上機選擇題、開書考<b>只收紙本</b>。本站從「什麼是變數」開始補基礎，再拆解 20 題期中的三種題型，最後是期末主題。第 22 章是可列印的考場速查。",
     },
     "sections": SECTIONS,
     "quiz": Q,

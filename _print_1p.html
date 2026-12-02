@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><style>
+@page { size: A4 portrait; margin: 8mm 7mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;
+       font-size: 8.5pt; line-height: 1.4; color:#111; margin:0; }
+h1 { font-size: 13pt; margin: 0 0 1mm; letter-spacing:.3px; }
+h1 small { font-size:8.2pt; font-weight:400; color:#666; }
+h2 { font-size: 9.5pt; margin: 2.6mm 0 1.2mm; padding: 1mm 2mm;
+     background:#1f3b63; color:#fff; border-radius:2px; page-break-after:avoid; }
+h3 { font-size: 8.8pt; margin: 1.8mm 0 0.8mm; color:#1f3b63; page-break-after:avoid; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.cols { column-count: 2; column-gap: 5mm; column-rule: 0.3pt solid #d8dee7; }
+table { width:100%; border-collapse: collapse; margin: 0 0 1.5mm; font-size:7.6pt; page-break-inside:auto; }
+th,td { border: 0.4pt solid #b9c3d0; padding: 0.6mm 1.1mm; vertical-align: top; }
+th { background:#e8eef7; font-weight:700; text-align:left; }
+td.c { text-align:center; white-space:nowrap; }
+code { font-family: Consolas,"Courier New",monospace; font-size:7.9pt;
+       background:#eef2f7; padding:0 .6mm; border-radius:1px; }
+pre { font-family: Consolas,"Courier New",monospace; font-size:7.2pt; line-height:1.32;
+      background:#f4f6f9; border-left:2.2pt solid #1f3b63; padding:1.1mm 2mm; margin:0 0 1.5mm;
+      white-space:pre-wrap; page-break-inside:avoid; }
+.k { background:#fff8e6; border-left:2.2pt solid #c8890a; padding:1mm 2mm; margin:0 0 1.5mm;
+     font-size:8pt; page-break-inside:avoid; }
+.k b { color:#8a5b00; }
+.w { background:#fdeeee; border-left:2.2pt solid #c0392b; padding:1mm 2mm; margin:0 0 1.5mm;
+     font-size:8pt; page-break-inside:avoid; }
+.w b { color:#a32b1e; }
+.foot { font-size:7.4pt; color:#667; margin-top:1.5mm; border-top:0.3pt solid #ccd; padding-top:1mm; }
+/* 單頁版：字大一點、塞滿版面 */
+.one { font-size: 9.3pt; line-height:1.44; }
+.one table { font-size: 8.3pt; }
+.one pre { font-size: 7.9pt; }
+.one .k, .one .w { font-size: 8.7pt; }
+.one h2 { font-size: 10pt; }
+</style></head><body><div class='page one'>
+<h1>考場速查（單頁） <small>1151 程式語言｜開書考</small></h1>
+<div class="cols">
+<h2>型別與轉換</h2>
+<table>
+<tr><td><code>int</code> 整數</td><td><code>double</code> 小數</td><td><code>bool</code> true/false</td></tr>
+<tr><td><code>char</code> 'A'</td><td><code>string</code> "hi"</td><td><code>var</code> 自動猜</td></tr>
+</table>
+<div class="w">int 不能裝小數。<code>(int)3.9</code>=3（截斷）、<code>Convert.ToInt32(3.9)</code>=4（四捨五入）。<br>
+TextBox 是字串：讀用 <code>Convert.ToInt32(...)</code>，寫用 <code>.ToString()</code>。</div>
+
+<h2>運算子</h2>
+<div class="k"><code>7/2=3</code>（整數除法）　<code>7.0/2=3.5</code>　<code>7%2=1</code>　
+<code>a+=b</code>＝<code>a=a+b</code>　<code>x++</code> 先用再加</div>
+<div class="w"><code>=</code> 存值、<code>==</code> 比較。<code>if (num = 10)</code> → 編譯錯誤（int 不是 bool）。</div>
+
+<h2>條件</h2>
+<div class="k"><code>if…else if…else</code> 只走<b>第一條成立</b>的路；兩個獨立 <code>if</code> 會各判斷一次。<br>
+<code>else</code> 配對<b>最近</b>的 if。沒有 <code>{ }</code> 時 if 只管下一行。<br>
+<code>switch</code> 每個 case 要 <code>break</code>；<code>case</code> 只能接常數，條件式用 <code>case true when …:</code></div>
+
+<h2>迴圈</h2>
+<div class="k"><code>for</code>／<code>while</code> 最少 0 次、<code>do-while</code> 最少 1 次。<br>
+<code>break</code> 離開整個迴圈、<code>continue</code> 跳過本輪。<br>
+<b>i &lt; A.Length</b>（不是 &lt;=）。巢狀迴圈總次數＝外圈×內圈。</div>
+
+<h2>陣列</h2>
+<table>
+<tr><td>索引 0 起</td><td>長度 <code>A.Length</code></td><td>最大索引 Length-1</td></tr>
+<tr><td colspan="3"><code>int[,] B = new int[3,4]</code>：<code>GetLength(0)</code>=列、<code>(1)</code>=行、<code>Length</code>=12</td></tr>
+</table>
+<div class="k">求平均 <code>(double)sum/n</code>；最大值 <code>= A[0]</code>；找不到回 <b>-1</b>；陣列是參考型別（<code>b=a</code> 同資料）。</div>
+
+<h2>四個樣板</h2>
+<pre>int sum = 0;
+for (int i = 0; i &lt; A.Length; i++) sum += A[i];
+double avg = (double)sum / A.Length;
+
+int max = A[0];
+for (int i = 1; i &lt; A.Length; i++) if (A[i] &gt; max) max = A[i];
+
+for (int i = 0; i &lt; n; i++)
+  for (int j = 0; j &lt; p; j++) {
+      int s = 0;
+      for (int k = 0; k &lt; m; k++) s += A[i,k] * B[k,j];
+      C[i,j] = s;
+  }</pre>
+
+<h2>十大錯誤</h2>
+<div class="w">
+1 <code>if (num = 10)</code> → <code>==</code>　
+2 <code>if (x&gt;0);</code> → 刪分號<br>
+3 if 下兩行沒 { } → 加大括號　
+4 <code>i &lt;= Length</code> → 越界<br>
+5 <code>n % 0</code> → i 從 1 開始　
+6 <code>int avg = sum/n</code> → <code>(double)</code><br>
+7 case 少 break → 貫穿　
+8 漏 return → CS0161<br>
+9 <code>Text = 100</code> → <code>.ToString()</code>　
+10 建構子寫 void → 刪 void
+</div>
+
+<h2>函式</h2>
+<div class="k">參數是定義、引數是呼叫；<code>ref</code> 呼叫前先給值、<code>out</code> 由方法給；陣列不用 ref 就能改元素。</div>
+
+<h2>排序（升冪）</h2>
+<pre>// 氣泡：每輪把大的往後推
+for (int i = 0; i &lt; n - 1; i++)
+  for (int j = 0; j &lt; n - 1 - i; j++)
+    if (A[j] &gt; A[j+1]) { int t=A[j]; A[j]=A[j+1]; A[j+1]=t; }
+
+// 選擇：每輪找最小換到前面
+for (int i = 0; i &lt; n - 1; i++) {
+    int m = i;
+    for (int j = i+1; j &lt; n; j++) if (A[j] &lt; A[m]) m = j;
+    if (m != i) { int t=A[i]; A[i]=A[m]; A[m]=t; }
+}</pre>
+
+<h2>不重複抽籤</h2>
+<pre>Random r = new Random();          // 只 new 一次
+int[] pick = new int[6];
+for (int i = 0; i &lt; 6; i++) {
+    int v; bool dup;
+    do { v = r.Next(1, 50); dup = false;
+         for (int j = 0; j &lt; i; j++) if (pick[j] == v) dup = true;
+    } while (dup);
+    pick[i] = v;
+}</pre>
+
+<h2>ref／out</h2>
+<table>
+<tr><th></th><th>ref</th><th>out</th></tr>
+<tr><td>呼叫前先給值</td><td>要</td><td>不用</td></tr>
+<tr><td>方法內要指定</td><td>不用</td><td>要</td></tr>
+<tr><td>呼叫寫法</td><td><code>F(ref n)</code></td><td><code>F(out n)</code></td></tr>
+</table>
+
+<h2>考前檢查</h2>
+<div class="k">
+□ 索引 0 起、<code>Length</code> 是元素數　□ 迴圈用 <code>&lt;</code> 不用 <code>&lt;=</code><br>
+□ 平均要 <code>(double)sum/n</code>　□ <code>max = A[0]</code>　□ 找不到回 <b>-1</b><br>
+□ <code>sum</code>／<code>count</code> 在迴圈外歸零　□ <code>switch</code> 有 break<br>
+□ 有回傳就每條路徑都 return　□ Text 放的是 <code>.ToString()</code>
+</div>
+
+</div>
+<div class="foot">C# 考場速查（單頁版）　·　詳細內容見網站第 1–22 章</div>
+</div></body></html>

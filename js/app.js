@@ -26,7 +26,7 @@
     });
     var g2 = el("div", "grp", "練習");
     nav.appendChild(g2);
-    nav.appendChild(navLink("#/quiz", "題庫（54 題）", "◆", false));
+    nav.appendChild(navLink("#/quiz", "題庫（" + STUDY.quiz.length + " 題）", "◆", false));
     nav.appendChild(navLink("#/cards", "單字卡", "▣", false));
     nav.appendChild(navLink("#/weak", "弱點本", "!", false));
   }
@@ -171,9 +171,9 @@
     view.appendChild(el("h2", "sec", "直接開練"));
     var c2 = el("div", "cards");
     c2.innerHTML =
-      '<a class="card" href="#/quiz"><div class="t">題庫 54 題</div><div class="m">單選 · 是非 · 數值作答，每題都有詳解</div></a>' +
+      '<a class="card" href="#/quiz"><div class="t">題庫 ' + STUDY.quiz.length + ' 題</div><div class="m">單選 · 是非 · 數值作答，每題都有詳解</div></a>' +
       '<a class="card" href="#/weak"><div class="t">弱點本</div><div class="m">只看還答錯的題目，考前 10 分鐘用</div></a>' +
-      '<a class="card" href="#/cards"><div class="t">單字卡 35 張</div><div class="m">語法、陷阱、名詞定義，翻牌自測</div></a>';
+      '<a class="card" href="#/cards"><div class="t">單字卡 ' + STUDY.cards.length + ' 張</div><div class="m">語法、陷阱、名詞定義，翻牌自測</div></a>';
     view.appendChild(c2);
     crumb.textContent = "首頁與進度";
   }
@@ -246,7 +246,7 @@
     view.innerHTML = "";
     crumb.textContent = "題庫";
     var h = el("div", "sec-head");
-    h.innerHTML = "<div class='kick'><span class='n'>◆</span><span>題庫</span></div><h1>54 題 · 全部章節</h1>";
+    h.innerHTML = "<div class='kick'><span class='n'>◆</span><span>題庫</span></div><h1>" + STUDY.quiz.length + " 題 · 全部章節</h1>";
     view.appendChild(h);
 
     var ctrl = el("div", "qwrap");
