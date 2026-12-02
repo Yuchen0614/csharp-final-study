@@ -339,7 +339,7 @@
     view.innerHTML = "";
     crumb.textContent = "單字卡";
     var h = el("div", "sec-head");
-    h.innerHTML = "<div class='kick'><span class='n'>▣</span><span>單字卡</span></div><h1>35 張 · 翻牌自測</h1>";
+    h.innerHTML = "<div class='kick'><span class='n'>▣</span><span>單字卡</span></div><h1>" + STUDY.cards.length + " 張 · 翻牌自測</h1>";
     view.appendChild(h);
     var host = el("div");
     view.appendChild(host);
